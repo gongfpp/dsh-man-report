@@ -1,6 +1,6 @@
 {
   "name": "dsh-man-report",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "icon.png",
   "description": "A Kobe iced-tea turn reminder with cost-meter-first pricing, public-price fallback, token-only reporting, four emotion tiers and bundled offline audio.",
   "type": "module",
@@ -42,13 +42,13 @@
     "capabilities": {},
     "permissions": {},
     "compatibility": {
-      "dsh": ">=0.2.2-0 <0.3.0-0",
+      "dsh": ">=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
       "node": ">=22"
     }
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-0 <0.3.0-0"
+    "dsh": ">=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "exports": {
     ".": "./index.js",
@@ -98,7 +98,7 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.2-0 <0.3.0-0"
+      "dsh": ">=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
     }
   }
 }
