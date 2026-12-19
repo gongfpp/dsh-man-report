@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { initialState, reduce } from 'dsh-man-report'
+import { initialState, normalizeCost, reduce } from 'dsh-man-report'
 import { usageTotals } from '../lib/public-pricing.js'
 
 const event = (type, seq, data) => ({ type, seq, time: 1000 + seq, data })
@@ -36,4 +36,14 @@ test('usage totals reject unsafe sums while an explicitly measured zero stays av
   const measuredZero = usageTotals([{ input: 0, output: 0 }])
   assert.equal(measuredZero.total, 0)
   assert.equal(measuredZero.available, true)
+})
+
+test('meter quote becomes unknown if individually finite call costs overflow in aggregate', () => {
+  const call = { apiCost: Number.MAX_VALUE, priced: true }
+  const raw = { found: true, apiCost: Number.MAX_VALUE, calls: [call, call] }
+  assert.equal(normalizeCost({ ...raw, calls: [call] }, 'USD').status, 'estimated')
+  assert.deepEqual(normalizeCost(raw, 'USD'), {
+    currency: 'USD', scope: 'turn', source: 'cost-meter', includesSubagents: false,
+    status: 'unknown', amount: null, reason: 'inconsistent-cost',
+  })
 })

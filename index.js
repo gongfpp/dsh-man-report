@@ -49,7 +49,7 @@ export function normalizeCost(raw, currency) {
   if (raw.calls.some(call => !nonnegative(call?.apiCost) || (call.plan !== true && call.priced !== true))) return unknown(currency, 'unpriced-usage')
   if (raw.calls.some(call => Array.isArray(call.rows) && call.rows.some(row => row?.plan !== true && row?.priced !== true))) return unknown(currency, 'unpriced-usage')
   const total = raw.calls.reduce((sum, call) => sum + call.apiCost, 0)
-  if (Math.abs(total - raw.apiCost) > Math.max(1e-9, Math.abs(total) * 1e-9)) return unknown(currency, 'inconsistent-cost')
+  if (!Number.isFinite(total) || Math.abs(total - raw.apiCost) > Math.max(1e-9, Math.abs(total) * 1e-9)) return unknown(currency, 'inconsistent-cost')
   const plan = raw.calls.every(call => call.plan === true)
   if (raw.calls.some(call => call.plan === true && call.apiCost !== 0)) return unknown(currency, 'inconsistent-plan')
   return { ...resultBase(currency), status: plan ? 'plan' : 'estimated', amount: raw.apiCost }
