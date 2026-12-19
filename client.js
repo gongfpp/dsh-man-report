@@ -205,7 +205,9 @@ window.__ModuleLoader__.load({ id: 'dsh-man-report', factory: require => {
         const abort = new AbortController()
         void json('/api/man-report/voices/manifest.json', abort.signal).then(pack => {
           if (!abort.signal.aborted) setPack(pack)
-        }).catch(() => {})
+        }).catch(() => {
+          if (!abort.signal.aborted) console.warn('[man-report] 加载试听句子清单失败')
+        })
         return () => abort.abort()
       }, [])
       const parsed = parsePreviewAmount(amountText)
