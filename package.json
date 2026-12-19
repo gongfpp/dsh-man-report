@@ -19,6 +19,8 @@
     "dsh-plugin",
     "deepseek-harness",
     "voice",
+    "cost",
+    "tokens",
     "usage",
     "offline",
     "kobe"
@@ -75,7 +77,6 @@
     "assets/voices/amounts/*.mp3",
     "docs/preview.png",
     "docs/settings.png",
-    "docs/SOURCES.md",
     "README.md",
     "CHANGELOG.md"
   ],
