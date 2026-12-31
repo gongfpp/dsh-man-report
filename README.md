@@ -22,12 +22,12 @@
 
 在 DSH 的插件页安装此插件，按提示重启 DSH 并刷新页面。打开左侧 **插件 → Man！花了这么多钱！**，在插件详情页调整提醒设置或点击 **试听**。
 
-已发布版本 **1.1.0**。声明支持 DSH Web `>=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0`，历史发布在 `0.3.0-rc.1` 验证过设置页和宿主加载。本分支的费用明细回退和试听修复见 [未发布变更](CHANGELOG.md#未发布)。
+已发布版本 **1.1.1**。声明支持 DSH Web `>=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0 || >=0.4.0-0 <0.5.0-0`（已在 `0.4.0-rc.2` 实测），1.1.0 在 `0.3.0-rc.1` 验证过设置页和宿主加载。1.1.1 的 DSH 0.4 适配、费用明细回退和试听修复见 [更新记录](CHANGELOG.md#111--2026-12-31)。
 
 也可以通过 npm 包名安装。使用其他 profile 时，把 `web` 换成对应名称。
 
 ```sh
-dsh plugin --profile web add dsh-man-report@1.1.0
+dsh plugin --profile web add dsh-man-report@1.1.1
 ```
 
 旧包名 `dsh-man-031` 的最后一个版本是 0.8.1。当前包的发行记录见 [npm](https://www.npmjs.com/package/dsh-man-report) 和 [GitHub Releases](https://github.com/gongfpp/dsh-man-report/releases)。
